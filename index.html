@@ -1,0 +1,342 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التقديم على الـ GTM Engineer Mentorship · Mohamed Abuissa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#250aff;            /* Mohamed electric blue */
+    --brand-soft:rgba(37,10,255,.08);
+    --ink:#0a2540;              /* primary text */
+    --ink-2:rgba(26,26,26,.61); /* calendly secondary text */
+    --line:rgba(26,26,26,.1);   /* calendly hairline */
+    --bg:#f7f8fb;
+    --card:#ffffff;
+    --field:#a6bbd1;            /* calendly input border */
+    --ok:#0b8043;
+    --radius:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);
+    min-height:100vh;padding:40px 16px 80px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .en{direction:ltr;unicode-bidi:isolate;font-feature-settings:"tnum"}
+  /* ---------- the booking card ---------- */
+  .card{
+    max-width:1060px;margin:0 auto;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 1px 8px rgba(10,37,64,.06);
+    display:grid;grid-template-columns:380px 1fr;
+    overflow:hidden;
+    animation:rise .45s cubic-bezier(.2,.7,.3,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media(max-width:860px){.card{grid-template-columns:1fr}}
+
+  /* ---------- info panel (right in RTL) ---------- */
+  .info{
+    padding:28px 28px 22px;border-inline-end:1px solid var(--line);
+  }
+  @media(max-width:860px){.info{border-inline-end:none;border-bottom:1px solid var(--line)}}
+  .host{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .avatar{
+    width:64px;height:64px;border-radius:50%;
+    background:linear-gradient(135deg,var(--brand) 0%,#6a5cff 100%);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:22px;letter-spacing:.5px;flex:none;
+  }
+  .host small{display:block;color:var(--ink-2);font-weight:600;font-size:13.5px}
+  .host strong{font-size:15px}
+  h1{
+    font-size:24px;line-height:1.35;font-weight:700;margin:2px 0 16px;
+  }
+  h1 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--brand);margin-inline-start:8px;vertical-align:middle}
+  .meta{list-style:none;display:grid;gap:10px;margin-bottom:18px}
+  .meta li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-2);font-weight:600;font-size:14px;line-height:1.5}
+  .meta svg{width:19px;height:19px;flex:none;margin-top:1px;stroke:var(--ink-2)}
+  .desc{font-size:14.5px;line-height:1.85;color:var(--ink);border-top:1px solid var(--line);padding-top:16px}
+  .desc p{margin-bottom:10px}
+  .tracks{list-style:none;display:grid;gap:8px;margin:10px 0 14px}
+  .tracks li{display:flex;gap:9px;font-size:13.5px;line-height:1.6}
+  .tracks .n{
+    flex:none;width:22px;height:22px;border-radius:50%;
+    background:var(--brand-soft);color:var(--brand);
+    font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+  details{border:1px solid var(--line);border-radius:var(--radius);margin-top:10px;background:#fbfcfe}
+  details summary{
+    cursor:pointer;padding:11px 14px;font-weight:700;font-size:13.5px;color:var(--ink);
+    list-style:none;display:flex;justify-content:space-between;align-items:center;
+  }
+  details summary::after{content:"+";font-size:17px;color:var(--ink-2);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details .body{padding:0 14px 13px;font-size:13.5px;line-height:1.9;color:var(--ink-2)}
+  details .body b{color:var(--ink)}
+  .seats{
+    margin-top:16px;display:inline-flex;align-items:center;gap:8px;
+    background:var(--brand-soft);color:var(--brand);
+    font-weight:700;font-size:13px;padding:7px 13px;border-radius:40px;
+  }
+  .seats i{width:8px;height:8px;border-radius:50%;background:var(--brand);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* ---------- form panel ---------- */
+  .panel{padding:28px 32px 34px}
+  .panel h2{font-size:19px;font-weight:700;margin-bottom:4px}
+  .panel .sub{color:var(--ink-2);font-size:13.5px;margin-bottom:22px;line-height:1.7}
+  form{display:grid;gap:18px;max-width:560px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr}}
+  @media(max-width:480px){h1 .dot{display:none} body{padding:14px 10px 60px} .info{padding:20px 18px 16px} .panel{padding:22px 18px 30px}}
+  label{font-size:14px;font-weight:700;display:block;margin-bottom:7px}
+  label .req{color:#d4351c}
+  .hint{font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.7}
+  input[type=text],input[type=email],input[type=tel],input[type=url],textarea{
+    width:100%;border:1px solid var(--field);border-radius:var(--radius);
+    padding:12px;font:inherit;font-size:16px;color:var(--ink);background:#fff;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  textarea{min-height:96px;resize:vertical}
+  input:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+  input.err,textarea.err{border-color:#d4351c;box-shadow:0 0 0 2px rgba(212,53,28,.1)}
+  /* loom helper box */
+  .loombox{border:1px dashed var(--field);border-radius:var(--radius);padding:12px 14px;background:#fbfcfe;font-size:13px;color:var(--ink-2);line-height:1.85}
+  .loombox b{color:var(--ink)}
+  /* radio pills (calendly time-slot vibe) */
+  .pills{display:flex;flex-wrap:wrap;gap:9px}
+  .pills input{position:absolute;opacity:0;pointer-events:none}
+  .pills span{
+    display:inline-block;border:1px solid var(--brand);color:var(--brand);
+    font-weight:700;font-size:13.5px;border-radius:var(--radius);
+    padding:10px 16px;cursor:pointer;transition:all .15s;
+  }
+  .pills input:checked + span{background:var(--brand);color:#fff}
+  .pills span:hover{background:var(--brand-soft)}
+  /* checkboxes */
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.7;color:var(--ink)}
+  .check input{width:18px;height:18px;accent-color:var(--brand);margin-top:2px;flex:none}
+  /* submit · calendly rounded-full blue */
+  .submit{
+    justify-self:start;border:0;cursor:pointer;font:inherit;
+    background:var(--brand);color:#fff;font-weight:700;font-size:15px;
+    padding:13px 30px;border-radius:40px;
+    transition:transform .12s, box-shadow .12s, background .15s;
+    box-shadow:0 2px 10px rgba(37,10,255,.25);
+  }
+  .submit:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(37,10,255,.32)}
+  .submit:active{transform:none}
+  .formnote{font-size:12.5px;color:var(--ink-2)}
+  /* success state */
+  .success{display:none;text-align:center;padding:60px 20px;max-width:480px;margin-inline:auto}
+  .success.show{display:block;animation:rise .4s both}
+  .success .tick{
+    width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;
+    font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+  }
+  .success h2{font-size:21px;margin-bottom:10px}
+  .success p{color:var(--ink-2);font-size:14.5px;line-height:1.9}
+  /* footer sig */
+  .foot{max-width:1060px;margin:18px auto 0;display:flex;justify-content:space-between;align-items:center;color:var(--ink-2);font-size:12.5px}
+  .foot .sig{font-weight:700;color:var(--ink)}
+  .foot .sig b{color:var(--brand)}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <!-- ====== INFO PANEL ====== -->
+  <aside class="info">
+    <div class="host">
+      <div class="avatar">MA</div>
+      <div>
+        <small>Mohamed Abuissa · GTM Engineer</small>
+        <strong>Mentorship · دفعة من ٣ بس</strong>
+      </div>
+    </div>
+
+    <h1>منتورشيب الـ <span class="en">GTM Engineer</span>&nbsp;<span class="dot"></span></h1>
+
+    <ul class="meta">
+      <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span><span class="en">20</span> ساعة لايف · <span class="en">10</span> أسابيع · سيشن أسبوعياً (ساعتين)</span></li>
+      <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>
+          <span>سيشنز لايف <span class="en">1:1</span> + تسجيلات بتفضل معاك</span></li>
+      <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 6.5c0-2-2.2-3-5-3s-5 1-5 3 1.8 2.7 5 3.4c3.4.7 5 1.7 5 3.6 0 2-2.2 3-5 3s-5-1-5-3"/></svg>
+          <span>السعر: <b class="en" style="color:var(--ink)">$500</b> مرة واحدة.. بتدفع بس لو اتقبلت</span></li>
+      <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+          <span>مطلوب منك <span class="en">6</span> ساعات أسبوعياً مذاكرة وتنفيذ</span></li>
+    </ul>
+
+    <div class="desc">
+      <p>من غير وعود ومن غير فهلوة.. هاخدك من الصفر لحد ما تبقى <span class="en">GTM Engineer</span> حقيقي، شغل على مشروع حقيقي مش أمثلة نظرية.</p>
+      <p style="font-weight:700;color:var(--ink)">الـ Tracks اللي هنمشي عليها:</p>
+      <ul class="tracks">
+        <li><span class="n en">1</span><span>الأساسيات والـ <span class="en">Mindset</span> · يعني إيه <span class="en">GTM</span> فعلاً، وتفكير الـ <span class="en">systems builder</span></span></li>
+        <li><span class="n en">2</span><span>تحديد العميل الصح · الـ <span class="en">ICP</span> والـ <span class="en">pain</span> والـ <span class="en">signals</span></span></li>
+        <li><span class="n en">3</span><span>الـ <span class="en">Data</span> و<span class="en">Clay</span> · ليستات وenrichment تقدر تعتمد عليه</span></li>
+        <li><span class="n en">4</span><span>الرسالة والقنوات · رسايل بتترد وinfrastructure مظبوطة</span></li>
+        <li><span class="n en">5</span><span>الأتمتة وقراءة الأرقام · تبني الـ <span class="en">Revenue Engine</span> بتاعك بإيدك</span></li>
+      </ul>
+
+      <details>
+        <summary>شروط الدفع</summary>
+        <div class="body">
+          التقديم <b>مجاني</b>.. أنا بشوف التقديمات وبختار الـ ٣ الأول.<br>
+          لو اتقبلت والسعر مناسب ليك، بتدفع <b class="en">$500</b> <b>مرة واحدة</b> قبل أول سيشن وبنبدأ.
+        </div>
+      </details>
+      <details>
+        <summary>سياسة الاسترداد · بكل وضوح</summary>
+        <div class="body">
+          <b>قبل أول سيشن:</b> فلوسك ترجعلك كاملة لأي سبب.<br>
+          <b>بعد أول سيشن:</b> مش حاسس إنها ليك؟ ابعتلي خلال <span class="en">48</span> ساعة وفلوسك ترجعلك كاملة.. أول سيشن عليّا أنا.<br>
+          <b>من السيشن التانية:</b> مفيش استرداد.. الأماكن ٣ بس ومكانك كان ممكن يروح لحد تاني.<br>
+          <b>لو أنا لغيت البرنامج:</b> بترجعلك قيمة الأسابيع المتبقية كاملة.
+        </div>
+      </details>
+
+      <div class="seats"><i></i> ٣ أماكن بس · القبول بالجدية مش بالأسبقية</div>
+    </div>
+  </aside>
+
+  <!-- ====== FORM PANEL ====== -->
+  <section class="panel">
+    <h2>قدّم دلوقتي</h2>
+    <p class="sub">املا بياناتك وسجّل فيديو قصير.. هرد عليك خلال <span class="en">48</span> ساعة. الصدق في الفيديو أهم من الإتقان.</p>
+
+    <form id="apply" novalidate>
+      <div class="grid2">
+        <div>
+          <label>الاسم بالكامل <span class="req">*</span></label>
+          <input type="text" name="name" required>
+        </div>
+        <div>
+          <label>الإيميل <span class="req">*</span></label>
+          <input type="email" name="email" required dir="ltr">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>رقم الموبايل (واتساب) <span class="req">*</span></label>
+          <input type="tel" name="phone" required dir="ltr" placeholder="+20 1x xxx xxxx">
+        </div>
+        <div>
+          <label>لينك الـ LinkedIn <span class="req">*</span></label>
+          <input type="url" name="linkedin" required dir="ltr" placeholder="https://linkedin.com/in/...">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>شغلتك الحالية (الـ Position) <span class="req">*</span></label>
+          <input type="text" name="position" required placeholder="SDR / Marketer / Founder / Freelancer...">
+        </div>
+        <div>
+          <label>اسم الشركة <span class="req">*</span></label>
+          <input type="text" name="company" required placeholder="لو شغال لحسابك اكتب Freelancer">
+        </div>
+      </div>
+
+      <div>
+        <label>فيديو Loom (٢–٣ دقايق) <span class="req">*</span></label>
+        <input type="url" name="loom" required dir="ltr" placeholder="https://www.loom.com/share/...">
+        <div class="loombox" style="margin-top:8px">
+          جاوب في الفيديو على التلاتة دول:
+          <b>١)</b> إنت مين وبتعمل إيه دلوقتي؟
+          <b>٢)</b> ليه محتاج الـ mentorship دي تحديداً.. وليه دلوقتي؟
+          <b>٣)</b> جربت إيه قبل كده وإيه اللي وقفك؟<br>
+          <span class="en">loom.com</span> ← سجّل مجاناً ← <span class="en">Record</span> ← انسخ اللينك وحطه فوق. كاميرا اللابتوب كفاية.
+        </div>
+      </div>
+
+      <div>
+        <label>إمتى تقدر تبدأ؟ <span class="req">*</span></label>
+        <div class="pills">
+          <label><input type="radio" name="start" value="next-week" required><span>الأسبوع الجاي</span></label>
+          <label><input type="radio" name="start" value="two-weeks"><span>خلال أسبوعين</span></label>
+          <label><input type="radio" name="start" value="later"><span>محتاج أكتر</span></label>
+        </div>
+      </div>
+
+      <div>
+        <label>أي حاجة عايز تقولهالي؟</label>
+        <textarea name="notes" placeholder="اختياري"></textarea>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" name="commit" required>
+        <span>أقدر ألتزم بـ <span class="en">6</span> ساعات على الأقل أسبوعياً (غير السيشن) لمدة <span class="en">10</span> أسابيع <span class="req">*</span></span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="terms" required>
+        <span>قريت السعر (<span class="en">$500</span>) وشروط الدفع وسياسة الاسترداد وموافق عليهم <span class="req">*</span></span>
+      </label>
+
+      <button class="submit" type="submit">قدّم على الـ Mentorship</button>
+      <p class="formnote">التقديم مجاني ومفيش أي التزام مالي غير بعد القبول.</p>
+    </form>
+  </section>
+</div>
+
+<!-- success state -->
+<div class="success" id="done">
+  <div class="tick">✓</div>
+  <h2>وصلني تقديمك 🙌</h2>
+  <p>هشوف الفيديو بتاعك وأرد عليك خلال <span class="en">48</span> ساعة على الواتساب أو الإيميل.<br>
+  القبول مش بالأسبقية.. بالجدية.</p>
+</div>
+
+<div class="foot">
+  <span class="sig">Mohamed <b>Abuissa</b> · GTM Engineering</span>
+  <span>٣ أماكن · <span class="en">$500</span> · <span class="en">10</span> أسابيع</span>
+</div>
+
+<script>
+/* ====== SUBMISSION ======
+   Wire ONE of these before going live:
+   A) Formspree: set action URL below (form.setAttribute) · easiest, free tier fine for 3-seat intake.
+   B) Google Apps Script / Make webhook: POST JSON to your endpoint.
+   Until wired, submissions fall back to a prefilled email draft. */
+const ENDPOINT = ""; // e.g. "https://formspree.io/f/XXXXXXX"
+const form = document.getElementById('apply');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  // validate
+  let bad = false;
+  form.querySelectorAll('[required]').forEach(el => {
+    const empty = el.type === 'checkbox' ? !el.checked
+                : el.type === 'radio' ? !form.querySelector(`[name="${el.name}"]:checked`)
+                : !el.value.trim();
+    el.classList.toggle('err', empty && el.classList.contains !== undefined && el.type !== 'radio' && el.type !== 'checkbox');
+    if (empty) bad = true;
+  });
+  if (bad) { form.reportValidity(); return; }
+
+  const data = Object.fromEntries(new FormData(form).entries());
+  if (ENDPOINT) {
+    try {
+      const r = await fetch(ENDPOINT, {method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body: JSON.stringify(data)});
+      if (!r.ok) throw 0;
+    } catch { alert('حصلت مشكلة في الإرسال.. جرب تاني أو ابعتلي مباشرة.'); return; }
+  } else {
+    // fallback: open a prefilled mail draft so no application is ever lost
+    const body = encodeURIComponent(Object.entries(data).map(([k,v])=>`${k}: ${v}`).join('\n'));
+    window.open(`mailto:mohamedkamel3344@gmail.com?subject=${encodeURIComponent('GTM Mentorship Application · '+(data.name||''))}&body=${body}`);
+  }
+  document.getElementById('card').style.display = 'none';
+  document.querySelector('.foot').style.display = 'none';
+  document.getElementById('done').classList.add('show');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+</body>
+</html>
