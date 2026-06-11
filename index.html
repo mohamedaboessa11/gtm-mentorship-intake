@@ -331,7 +331,7 @@ form.addEventListener('submit', async (e) => {
   } else {
     // fallback: open a prefilled mail draft so no application is ever lost
     const body = encodeURIComponent(Object.entries(data).map(([k,v])=>`${k}: ${v}`).join('\n'));
-    window.open(`mailto:mohamedkamel3344@gmail.com?subject=${encodeURIComponent('GTM Mentorship Application · '+(data.name||''))}&body=${body}`);
+    window.open(`mailto:mohamedaboessa502@gmail.com?subject=${encodeURIComponent('GTM Mentorship Application · '+(data.name||''))}&body=${body}`);
   }
   document.getElementById('card').style.display = 'none';
   document.querySelector('.foot').style.display = 'none';
